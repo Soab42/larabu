@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Larabu
+Comment=Local development environment for Linux
+Exec=larabu
+Icon=larabu
+Terminal=false
+Type=Application
+Categories=Development;WebDevelopment;
+Keywords=laragon;php;nginx;apache;mysql;local;dev;
+StartupWMClass=larabu

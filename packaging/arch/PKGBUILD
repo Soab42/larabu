@@ -1,0 +1,59 @@
+# Maintainer: Larabu Team <larabu@example.com>
+pkgname=larabu
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Laragon-inspired local dev environment GUI for Linux"
+arch=('x86_64')
+url="https://github.com/larabu/larabu"
+license=('MIT')
+depends=(
+    'webkit2gtk-4.1'
+    'polkit'
+    'openssl'
+)
+optdepends=(
+    'nginx: web server'
+    'apache: web server'
+    'mariadb: database server'
+    'redis: in-memory data store'
+    'postgresql: database server'
+    'php: PHP language runtime'
+    'php-fpm: PHP FastCGI process manager'
+)
+makedepends=(
+    'rust'
+    'cargo'
+    'nodejs'
+    'npm'
+)
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
+sha256sums=('SKIP')  # Set to actual hash for AUR submission
+
+build() {
+    cd "${pkgname}-${pkgver}"
+    npm ci
+    cargo tauri build --bundles deb
+}
+
+package() {
+    cd "${pkgname}-${pkgver}"
+
+    # Binary
+    install -Dm755 "src-tauri/target/release/larabu" \
+        "${pkgdir}/usr/bin/larabu"
+
+    # Desktop file
+    install -Dm644 "packaging/arch/larabu.desktop" \
+        "${pkgdir}/usr/share/applications/larabu.desktop"
+
+    # Icons (generate before packaging)
+    install -Dm644 "src-tauri/icons/128x128.png" \
+        "${pkgdir}/usr/share/icons/hicolor/128x128/apps/larabu.png"
+
+    # Polkit policy
+    install -Dm644 "packaging/polkit/com.larabu.pkexec.policy" \
+        "${pkgdir}/usr/share/polkit-1/actions/com.larabu.pkexec.policy"
+
+    # License
+    install -Dm644 "LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC
+  "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+
+<policyconfig>
+
+  <vendor>Larabu</vendor>
+  <vendor_url>https://github.com/larabu/larabu</vendor_url>
+
+  <!-- Write to /etc/hosts -->
+  <action id="com.larabu.hosts.write">
+    <description>Modify /etc/hosts for local virtual hosts</description>
+    <message>Larabu needs to update /etc/hosts to add or remove local domain entries.</message>
+    <icon_name>network-wired</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+
+  <!-- Install mkcert CA -->
+  <action id="com.larabu.mkcert.install-ca">
+    <description>Install local SSL certificate authority</description>
+    <message>Larabu needs to install a local CA certificate to enable trusted HTTPS for your projects.</message>
+    <icon_name>security-high</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+
+  <!-- Install system packages -->
+  <action id="com.larabu.packages.install">
+    <description>Install system packages</description>
+    <message>Larabu needs to install system packages (e.g. PHP, Nginx, MariaDB).</message>
+    <icon_name>package-x-generic</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+  </action>
+
+</policyconfig>

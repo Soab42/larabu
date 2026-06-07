@@ -1,0 +1,47 @@
+# Node
+node_modules/
+.svelte-kit/
+build/
+dist/
+.pnpm-store/
+
+# Rust / Cargo
+target/
+# NOTE: Cargo.lock is intentionally tracked — this is a binary application
+
+# Tauri
+src-tauri/target/
+src-tauri/gen/
+
+# Build outputs / packaging artifacts
+*.AppImage
+*.deb
+*.rpm
+*.tar.gz
+packaging/dist/
+
+# Certs / keys (never commit these)
+*.pem
+*.key
+*.crt
+*.p12
+
+# Logs
+*.log
+logs/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*.orig
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.*
+!.env.example

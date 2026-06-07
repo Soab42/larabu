@@ -1,0 +1,27 @@
+#!/bin/bash
+# Larabu .deb postinst script
+# Runs as root after package installation.
+
+set -euo pipefail
+
+PKG_NAME="larabu"
+DATA_DIR="/usr/share/larabu"
+POLKIT_DIR="/usr/share/polkit-1/actions"
+
+# ── Install polkit policy ──────────────────────────────────────
+if [ -f "${DATA_DIR}/com.larabu.pkexec.policy" ]; then
+    install -m 644 "${DATA_DIR}/com.larabu.pkexec.policy" \
+        "${POLKIT_DIR}/com.larabu.pkexec.policy"
+fi
+
+# ── Copy bundled mkcert binary ─────────────────────────────────
+if [ -f "${DATA_DIR}/mkcert" ]; then
+    install -m 755 "${DATA_DIR}/mkcert" /usr/local/bin/larabu-mkcert
+fi
+
+# ── Create log directory ───────────────────────────────────────
+mkdir -p /var/log/larabu
+chmod 755 /var/log/larabu
+
+echo "Larabu installed. Run 'larabu' or find it in your application launcher."
+exit 0
