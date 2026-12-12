@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { Snippet } from 'svelte';
   import { page } from '$app/stores';
   import { theme } from '$lib/stores/theme';
 
@@ -10,7 +11,8 @@
     { href: '/settings',  icon: '⚙️', label: 'Settings' },
   ];
 
-  $: currentPath = $page.url.pathname;
+  let { children }: { children: Snippet } = $props();
+  let currentPath = $derived($page.url.pathname);
 </script>
 
 <div class="shell">
@@ -38,7 +40,7 @@
     <div class="sidebar-footer">
       <button
         class="theme-toggle"
-        on:click={() => theme.toggle()}
+        onclick={() => theme.toggle()}
         title="Toggle theme"
       >
         {$theme === 'dark' ? '☀️' : '🌙'}
@@ -48,7 +50,7 @@
   </nav>
 
   <main class="main">
-    <slot />
+    {@render children()}
   </main>
 </div>
 

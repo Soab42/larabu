@@ -5,12 +5,14 @@
   import Toast from '$lib/components/Toast.svelte';
   import { theme } from '$lib/stores/theme';
 
+  let { children } = $props();
+
   onMount(() => {
     theme.apply($theme);
   });
 </script>
 
 <AppShell>
-  <slot />
+  {@render children()}
 </AppShell>
 <Toast />

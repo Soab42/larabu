@@ -16,7 +16,8 @@ use tracing::{error, info};
 type PtyRegistry = Arc<Mutex<HashMap<String, PtySession>>>;
 
 struct PtySession {
-    writer: Box<dyn portable_pty::MasterPty + Send>,
+    master: Box<dyn portable_pty::MasterPty + Send>,
+    writer: Box<dyn std::io::Write + Send>,
     child: Box<dyn portable_pty::Child + Send + Sync>,
 }
 
@@ -68,11 +69,12 @@ pub async fn spawn_pty(
         let child = pair.slave.spawn_command(cmd).context("Failed to spawn shell")?;
         let writer = pair.master.take_writer().context("Failed to get PTY writer")?;
         let mut reader = pair.master.try_clone_reader().context("Failed to get PTY reader")?;
+        let master = pair.master;
 
         // Store session
         {
             let mut map = sessions.lock().unwrap();
-            map.insert(id_clone.clone(), PtySession { writer, child });
+            map.insert(id_clone.clone(), PtySession { master, writer, child });
         }
 
         // Stream output to frontend via events
@@ -127,7 +129,7 @@ pub async fn resize_pty(
     let sessions = pty_state.sessions.lock().unwrap();
     let session = sessions.get(&id).ok_or_else(|| format!("PTY {id} not found"))?;
     session
-        .writer
+        .master
         .resize(PtySize { rows, cols, pixel_width: 0, pixel_height: 0 })
         .map_err(|e| e.to_string())
 }

@@ -5,8 +5,7 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 const config = {
   preprocess: vitePreprocess(),
   kit: {
-    adapter: adapter(),
-    // Tauri expects output in this directory
+    adapter: adapter({ fallback: 'index.html' }),
     outDir: '.svelte-kit'
   }
 };

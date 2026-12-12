@@ -4,9 +4,9 @@
   "version": "0.1.0",
   "identifier": "com.larabu.app",
   "build": {
-    "beforeDevCommand": "npm run dev",
+    "beforeDevCommand": "pnpm dev",
     "devUrl": "http://localhost:1420",
-    "beforeBuildCommand": "npm run build",
+    "beforeBuildCommand": "pnpm build",
     "frontendDist": "../build"
   },
   "app": {
@@ -40,7 +40,18 @@
     ],
     "linux": {
       "deb": {
-        "depends": ["libwebkit2gtk-4.1-0", "libssl3", "libayatana-appindicator3-1"]
+        "depends": [
+          "libwebkit2gtk-4.1-0",
+          "libssl3",
+          "libayatana-appindicator3-1",
+          "librsvg2-2",
+          "policykit-1 | polkitd"
+        ],
+        "desktopTemplate": "../packaging/arch/larabu.desktop",
+        "files": {
+          "usr/share/larabu/com.larabu.pkexec.policy": "../packaging/polkit/com.larabu.pkexec.policy"
+        },
+        "postInstallScript": "../packaging/deb/postinst"
       }
     }
   }
